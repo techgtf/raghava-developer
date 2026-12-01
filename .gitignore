@@ -41,6 +41,7 @@ yarn-error.log*
 next-env.d.ts
 
 public/home
+public/
 # public/home/locations/cinq.mp4
 # public/home/locations/iris.mp4
 # public/home/locations/Linq.mp4
