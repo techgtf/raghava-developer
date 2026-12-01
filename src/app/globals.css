@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@source "../website";
+@source "../admin";
+/* */
+@theme {
+  --breakpoint-2xl: 90rem;
+  --breakpoint-3xl: 100rem;
+  --color-primary: #183c35;
+  --color-secondary: #c4a878;
+  --font-sans: var(--font-jost), sans-serif;
+  --font-jost: var(--font-jost), sans-serif;
+  --font-cursive: var(--font-altesse), cursive;
+  --font-altesse: var(--font-altesse), cursive;
+  --font-serif: var(--font-ramillas), serif;
+  --font-heading: var(--font-ramillas), serif;
+  --font-ramillas: var(--font-ramillas), serif;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #183c35;
+}
+select,
+button {
+  cursor: pointer;
+}
+
+select:disabled,
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jost), sans-serif;
+  scrollbar-width: none; /* hide scrollbar (Firefox) */
+  -ms-overflow-style: none; /* hide scrollbar (IE/Edge) */
+}
+
+/* Hide scrollbar for Chrome, Safari, and Opera */
+::-webkit-scrollbar {
+  display: none;
+}
+
+.app-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.app-container-small {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.bg-icon {
+  height: 40px;
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: 220px;
+  background-repeat: no-repeat;
+  background-image: url("/common/sprite-icons.png");
+}
+
+.bg-icon.fb {
+  background-position: 0 -10px;
+}
+.bg-icon.insta {
+  background-position: -113px -10px;
+}
+.bg-icon.li {
+  background-position: -74px -11px;
+}
+.bg-icon.x {
+  background-position: -36px -10px;
+}
+.noise,
+.noise-dark {
+  position: relative;
+}
+
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.noise-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes bank-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.bank-marquee-track {
+  animation-name: bank-marquee;
+  animation-duration: 30s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.bank-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Laptop & MacBook */
+@media screen and (min-width: 1024px) {
+  .app-container {
+    padding: 0 30px;
+  }
+}
+
+/* Hide the site header while the intro loader is on screen.
+   Pure CSS so it works on the server-rendered HTML, independent of usePathname/PPR. */
+html:not([data-loader="done"]) body:has(#website-loader) #site-header {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
